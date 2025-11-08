@@ -29,10 +29,14 @@
               class="text-sm mb-1 font-medium flex items-center gap-2"
             >
               <img
-                src="https://picsum.photos/seed/picsum/200/200"
-                alt="User Avatar"
-                class="w-8 h-8 rounded-full inline-block align-top mr-2 items-center"
+                :src="
+                  otherUserData.find((user) => user.name === msg.sender)?.imageUrl ||
+                  'https://picsum.photos/200'
+                "
+                :alt="`${msg.sender} Avatar`"
+                class="w-8 h-8 rounded-full"
               />
+
               {{ msg.sender }}
             </div>
             <div
@@ -131,6 +135,10 @@ const props = withDefaults(
       extra: null | any;
       version: string;
     };
+    otherUserData: {
+      name: string;
+      imageUrl: string;
+    }[];
   }>(),
   {
     activityName: '2025-11-08 羽球場',
@@ -174,7 +182,17 @@ const props = withDefaults(
       },
       extra: null,
       version: 'v1.0.9'
-    })
+    }),
+    otherUserData: () => [
+      {
+        name: 'user1',
+        imageUrl: 'https://picsum.photos/id/1/200/200'
+      },
+      {
+        name: 'user2',
+        imageUrl: 'https://picsum.photos/id/2/200/200'
+      }
+    ]
   }
 );
 
